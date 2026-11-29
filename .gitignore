@@ -36,3 +36,8 @@ build/
 .claude/
 CLAUDE.md
 CLAUDE.local.md
+
+PLAN.md
+
+### API config ###
+/config/application-local.properties
