@@ -1,0 +1,11 @@
+### GET /games/all/rawg
+http://localhost:8080/games/all/rawg
+Accept: application/json
+
+### ### GET /games/all // exception test
+http://localhost:8080/games/all
+Accept: application/json
+
+### GET /games/{id} // exception test
+http://localhost:8080/games/12
+Accept: application/json
