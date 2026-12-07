@@ -33,6 +33,8 @@
     </properties>
 
     <dependencies>
+
+        <!--    SLF4J    -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-webmvc</artifactId>
@@ -44,6 +46,7 @@
             <scope>test</scope>
         </dependency>
 
+        <!--    Lombok    -->
         <dependency>
             <groupId>org.projectlombok</groupId>
             <artifactId>lombok</artifactId>

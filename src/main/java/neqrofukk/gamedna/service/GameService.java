@@ -2,6 +2,7 @@ package neqrofukk.gamedna.service;
 
 import lombok.RequiredArgsConstructor;
 import neqrofukk.gamedna.client.RawgGamesAPIClient;
+import neqrofukk.gamedna.client.RawgGamesService;
 import neqrofukk.gamedna.client.dto.RawgGamesResponse;
 import neqrofukk.gamedna.config.RawgProperties;
 import neqrofukk.gamedna.dto.GameDto;
@@ -16,16 +17,18 @@ import java.util.List;
 @RequiredArgsConstructor
 public class GameService {
 
-    private final RawgProperties rawgProperties;
-    private final RawgGamesAPIClient rawgGamesAPIClient;
+    private final RawgGamesService rawgGamesAPIService;
 //    private GameRepository repository;
 
     public List<String> getAllGames() {
-        return List.of("game1", "game2");
+
+        throw new IllegalStateException("boom");
+
+//        return List.of("game1", "game2");
     }
 
     public RawgGamesResponse getAllRawgGames() {
-        return rawgGamesAPIClient.getGames(rawgProperties.key());
+        return rawgGamesAPIService.getGames();
     }
 
     public GameDto getGameById(Long id) { // TODO Add GameResponseDto so it's differentiated
