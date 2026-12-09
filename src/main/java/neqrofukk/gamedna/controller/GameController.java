@@ -26,9 +26,6 @@ public class GameController {
 
     @GetMapping(value = "/{id}")
     public GameDto getGameById(@PathVariable Long id) {
-        if (id == 12) { // For test purposes
-            throw new GameNotFoundException(id);
-        }
         return new GameDto("test", 1.0, "test");
     }
 

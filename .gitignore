@@ -41,3 +41,6 @@ PLAN.md
 
 ### API config ###
 /config/application-local.properties
+
+### Docker ###
+.env
