@@ -1,38 +1,76 @@
 package neqrofukk.gamedna.service;
 
 import lombok.RequiredArgsConstructor;
-import neqrofukk.gamedna.client.RawgGamesAPIClient;
 import neqrofukk.gamedna.client.RawgGamesService;
-import neqrofukk.gamedna.client.dto.RawgGamesResponse;
-import neqrofukk.gamedna.config.RawgProperties;
-import neqrofukk.gamedna.dto.GameDto;
+import neqrofukk.gamedna.client.dto.api.RawgGamesResponse;
+import neqrofukk.gamedna.dto.game.GameCreateRequest;
+import neqrofukk.gamedna.dto.game.GamePatchRequest;
+import neqrofukk.gamedna.dto.game.GameResponse;
+import neqrofukk.gamedna.dto.game.GameUpdateRequest;
+import neqrofukk.gamedna.dto.general.PageResponse;
+import neqrofukk.gamedna.entity.Game;
+import neqrofukk.gamedna.exception.exceptions.gamedna.GameNotFoundException;
+import neqrofukk.gamedna.mapper.GameMapper;
+import neqrofukk.gamedna.repository.GameRepository;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
-
-import java.util.List;
-
-//import neqrofukk.gamedna.entity.Game;
-//import neqrofukk.gamedna.repository.GameRepository;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
 @RequiredArgsConstructor
 public class GameService {
-
     private final RawgGamesService rawgGamesAPIService;
-//    private GameRepository repository;
+    private final GameRepository repository;
+    private final GameMapper mapper;
 
-    public List<String> getAllGames() {
-
-        throw new IllegalStateException("boom");
-
-//        return List.of("game1", "game2");
+    // GameDNA: GET all games
+    @Transactional(readOnly = true)
+    public PageResponse<GameResponse> getAllGames(Pageable pageable) {
+        Page<Game> page = repository.findAll(pageable);
+        return PageResponse.from(page.map(mapper::toDto));
     }
 
+    // GameDNA: GET single game
+    @Transactional(readOnly = true)
+    public GameResponse getGameById(Long id) {
+        Game game = repository.findById(id).orElseThrow(() -> new GameNotFoundException(id));
+        return mapper.toDto(game);
+    }
+
+    // GameDNA: POST (create) single game
+    @Transactional
+    public GameResponse createGame(GameCreateRequest gameDto) {
+        Game gameEntity = mapper.toEntity(gameDto);
+        Game savedGame = repository.save(gameEntity);
+        return mapper.toDto(savedGame);
+    }
+
+    // GameDNA: PUT (update) single game
+    @Transactional
+    public GameResponse updateGame(Long id, GameUpdateRequest gameDto) {
+        Game gameEntity = repository.findById(id).orElseThrow(() -> new GameNotFoundException(id));
+        gameEntity.update(gameDto.title(), gameDto.rating(), gameDto.description());
+        return mapper.toDto(gameEntity);
+    }
+
+    // GameDNA: PATCH (partially update) single game
+    @Transactional
+    public GameResponse patchGame(Long id, GamePatchRequest gameDto) {
+        Game gameEntity = repository.findById(id).orElseThrow(() -> new GameNotFoundException(id));
+        gameEntity.patch(gameDto.title(), gameDto.rating(), gameDto.description());
+        return mapper.toDto(gameEntity);
+    }
+
+    // GameDNA: DELETE single game
+    @Transactional
+    public void deleteGame(Long id) {
+        Game gameEntity = repository.findById(id).orElseThrow(() -> new GameNotFoundException(id));
+        repository.delete(gameEntity);
+    }
+
+    // RawgAPI: GET all games
     public RawgGamesResponse getAllRawgGames() {
         return rawgGamesAPIService.getGames();
-    }
-
-    public GameDto getGameById(Long id) { // TODO Add GameResponseDto so it's differentiated
-//        Optional<Game> game = repository.findById(id); // TODO Add exception so it's not assigned to Optional
-        return new GameDto("1", 2.0, "3"); // TODO
     }
 }

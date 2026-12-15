@@ -5,6 +5,8 @@ import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 
+import java.math.BigDecimal;
+
 @Entity
 @Table(name = "game")
 @Getter
@@ -18,7 +20,8 @@ public class Game {
     @Column(nullable = false, length = 255)
     private String title;
 
-    private Double rating;
+    @Column(precision = 4, scale = 2)
+    private BigDecimal rating;
 
     @Column(columnDefinition = "text")
     private String description;
@@ -36,10 +39,28 @@ public class Game {
         return Game.class.hashCode();
     }
 
-    public Game(String title, Double rating, String description) {
+    public Game(String title, BigDecimal rating, String description) {
         this.title = title;
         this.rating = rating;
         this.description = description;
+    }
+
+    public void update(String title, BigDecimal rating, String description) {
+        this.title = title;
+        this.rating = rating;
+        this.description = description;
+    }
+
+    public void patch(String title, BigDecimal rating, String description) {
+        if (title != null) {
+            this.title = title;
+        }
+        if (rating != null) {
+            this.rating = rating;
+        }
+        if (description != null) {
+            this.description = description;
+        }
     }
 }
 

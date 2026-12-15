@@ -20,7 +20,7 @@ databaseChangeLog:
                     nullable: false
               - column:
                   name: rating
-                  type: double precision
+                  type: numeric(4, 2)
               - column:
                   name: description
                   type: text

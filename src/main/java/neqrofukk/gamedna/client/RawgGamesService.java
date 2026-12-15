@@ -1,7 +1,7 @@
 package neqrofukk.gamedna.client;
 
 import lombok.RequiredArgsConstructor;
-import neqrofukk.gamedna.client.dto.RawgGamesResponse;
+import neqrofukk.gamedna.client.dto.api.RawgGamesResponse;
 import neqrofukk.gamedna.config.RawgProperties;
 import neqrofukk.gamedna.exception.exceptions.rawg_api.RawgBadGatewayException;
 import neqrofukk.gamedna.exception.exceptions.rawg_api.RawgUnauthorizedException;
