@@ -1,4 +1,4 @@
-package neqrofukk.gamedna.client.dto;
+package neqrofukk.gamedna.client.dto.api;
 
 import java.util.List;
 

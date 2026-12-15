@@ -1,37 +1,78 @@
 package neqrofukk.gamedna.controller;
 
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
-import neqrofukk.gamedna.client.dto.RawgGamesResponse;
-import neqrofukk.gamedna.dto.GameDto;
-import neqrofukk.gamedna.exception.exceptions.gamedna.GameNotFoundException;
+import neqrofukk.gamedna.client.dto.api.RawgGamesResponse;
+import neqrofukk.gamedna.dto.game.GameCreateRequest;
+import neqrofukk.gamedna.dto.game.GamePatchRequest;
+import neqrofukk.gamedna.dto.game.GameResponse;
+import neqrofukk.gamedna.dto.game.GameUpdateRequest;
+import neqrofukk.gamedna.dto.general.PageResponse;
 import neqrofukk.gamedna.service.GameService;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.web.PageableDefault;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
-import java.util.List;
+import java.net.URI;
 
 @RestController
 @RequestMapping("/games")
 @RequiredArgsConstructor
 public class GameController {
-
     private final GameService service;
 
-    @GetMapping(value = "/all")
-    public List<String> getAllGames() {
-        return service.getAllGames();
+    // GameDNA: GET all games
+    @GetMapping
+    @ResponseStatus(HttpStatus.OK)
+    public PageResponse<GameResponse> getAllGames(@PageableDefault(sort = { "title", "id" }, size = 20) Pageable pageable) {
+        return service.getAllGames(pageable);
     }
 
+    // GameDNA: GET single game
     @GetMapping(value = "/{id}")
-    public GameDto getGameById(@PathVariable Long id) {
-        if (id == 12) { // For test purposes
-            throw new GameNotFoundException(id);
-        }
-        return new GameDto("test", 1.0, "test");
+    @ResponseStatus(HttpStatus.OK)
+    public GameResponse getGameById(@PathVariable Long id) {
+        return service.getGameById(id);
     }
 
-    @GetMapping(value = "all/rawg")
-    public RawgGamesResponse getAllRawgGames() { return service.getAllRawgGames(); }
+    // GameDNA: POST (create) single game
+    @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
+    public ResponseEntity<GameResponse> createGame(@Valid @RequestBody GameCreateRequest game) {
+        GameResponse response = service.createGame(game);
+        URI location = ServletUriComponentsBuilder.fromCurrentRequest().path("/{id}").buildAndExpand(response.id()).toUri();
+        return ResponseEntity.created(location).body(response);
+    }
+
+    // GameDNA: PUT (update) single game
+    @PutMapping("/{id}")
+    @ResponseStatus(HttpStatus.OK)
+    public GameResponse updateGame(@PathVariable Long id, @Valid @RequestBody GameUpdateRequest game) {
+        return service.updateGame(id, game);
+    }
+
+    // GameDNA: PATCH (partially update) single game
+    @PatchMapping("/{id}")
+    @ResponseStatus(HttpStatus.OK)
+    public GameResponse patchGame(@PathVariable Long id, @Valid @RequestBody GamePatchRequest game) {
+        return service.patchGame(id, game);
+    }
+
+    // GameDNA: DELETE single game
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void deleteGame(@PathVariable Long id) {
+        service.deleteGame(id);
+    }
+
+    // RawgAPI: GET all games
+    @GetMapping(value = "/rawg")
+    @ResponseStatus(HttpStatus.OK)
+    public RawgGamesResponse getAllRawgGames() {
+        return service.getAllRawgGames();
+    }
+
 }
