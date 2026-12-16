@@ -1,10 +1,11 @@
 package neqrofukk.gamedna.client;
 
 import lombok.RequiredArgsConstructor;
-import neqrofukk.gamedna.client.dto.api.RawgGamesResponse;
+import neqrofukk.gamedna.client.dto.app.RawgGamesResponseSummary;
 import neqrofukk.gamedna.config.RawgProperties;
 import neqrofukk.gamedna.exception.exceptions.rawg_api.RawgBadGatewayException;
 import neqrofukk.gamedna.exception.exceptions.rawg_api.RawgUnauthorizedException;
+import neqrofukk.gamedna.mapper.RawgGamesMapper;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestClientResponseException;
 
@@ -14,10 +15,11 @@ public class RawgGamesService {
 
     private final RawgGamesAPIClient client;
     private final RawgProperties properties;
+    private final RawgGamesMapper mapper;
 
-    public RawgGamesResponse getGames() {
+    public RawgGamesResponseSummary getGames() {
         try {
-            return client.getGames(properties.key());
+            return mapper.toResponseSummary(client.getGames(properties.key()));
         } catch (RestClientResponseException e) {
             throw mapRawgResponseError(e);
         }

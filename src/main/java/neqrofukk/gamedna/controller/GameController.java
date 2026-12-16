@@ -3,6 +3,7 @@ package neqrofukk.gamedna.controller;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import neqrofukk.gamedna.client.dto.api.RawgGamesResponse;
+import neqrofukk.gamedna.client.dto.app.RawgGamesResponseSummary;
 import neqrofukk.gamedna.dto.game.GameCreateRequest;
 import neqrofukk.gamedna.dto.game.GamePatchRequest;
 import neqrofukk.gamedna.dto.game.GameResponse;
@@ -71,7 +72,7 @@ public class GameController {
     // RawgAPI: GET all games
     @GetMapping(value = "/rawg")
     @ResponseStatus(HttpStatus.OK)
-    public RawgGamesResponse getAllRawgGames() {
+    public RawgGamesResponseSummary getAllRawgGames() {
         return service.getAllRawgGames();
     }
 
