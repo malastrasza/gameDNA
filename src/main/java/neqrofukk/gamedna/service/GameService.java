@@ -3,6 +3,7 @@ package neqrofukk.gamedna.service;
 import lombok.RequiredArgsConstructor;
 import neqrofukk.gamedna.client.RawgGamesService;
 import neqrofukk.gamedna.client.dto.api.RawgGamesResponse;
+import neqrofukk.gamedna.client.dto.app.RawgGamesResponseSummary;
 import neqrofukk.gamedna.dto.game.GameCreateRequest;
 import neqrofukk.gamedna.dto.game.GamePatchRequest;
 import neqrofukk.gamedna.dto.game.GameResponse;
@@ -70,7 +71,7 @@ public class GameService {
     }
 
     // RawgAPI: GET all games
-    public RawgGamesResponse getAllRawgGames() {
+    public RawgGamesResponseSummary getAllRawgGames() {
         return rawgGamesAPIService.getGames();
     }
 }

@@ -1,7 +1,5 @@
 package neqrofukk.gamedna.client.dto.app;
 
-import neqrofukk.gamedna.client.dto.api.RawgGamesPlatforms;
-
 import java.util.List;
 
 public record RawgGamesResultSummary(
