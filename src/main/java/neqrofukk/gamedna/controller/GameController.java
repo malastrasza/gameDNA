@@ -1,8 +1,8 @@
 package neqrofukk.gamedna.controller;
 
 import jakarta.validation.Valid;
+import jakarta.validation.constraints.Min;
 import lombok.RequiredArgsConstructor;
-import neqrofukk.gamedna.client.dto.api.RawgGamesResponse;
 import neqrofukk.gamedna.client.dto.app.RawgGamesResponseSummary;
 import neqrofukk.gamedna.dto.game.GameCreateRequest;
 import neqrofukk.gamedna.dto.game.GamePatchRequest;
@@ -35,14 +35,14 @@ public class GameController {
     // GameDNA: GET single game
     @GetMapping(value = "/{id}")
     @ResponseStatus(HttpStatus.OK)
-    public GameResponse getGameById(@PathVariable Long id) {
+    public GameResponse getGameById(@PathVariable @Min(1) Long id) {
         return service.getGameById(id);
     }
 
     // GameDNA: POST (create) single game
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public ResponseEntity<GameResponse> createGame(@Valid @RequestBody GameCreateRequest game) {
+    public ResponseEntity<GameResponse> createGame(@RequestBody GameCreateRequest game) {
         GameResponse response = service.createGame(game);
         URI location = ServletUriComponentsBuilder.fromCurrentRequest().path("/{id}").buildAndExpand(response.id()).toUri();
         return ResponseEntity.created(location).body(response);
@@ -51,21 +51,21 @@ public class GameController {
     // GameDNA: PUT (update) single game
     @PutMapping("/{id}")
     @ResponseStatus(HttpStatus.OK)
-    public GameResponse updateGame(@PathVariable Long id, @Valid @RequestBody GameUpdateRequest game) {
+    public GameResponse updateGame(@PathVariable @Min(1) Long id, @Valid @RequestBody GameUpdateRequest game) {
         return service.updateGame(id, game);
     }
 
     // GameDNA: PATCH (partially update) single game
     @PatchMapping("/{id}")
     @ResponseStatus(HttpStatus.OK)
-    public GameResponse patchGame(@PathVariable Long id, @Valid @RequestBody GamePatchRequest game) {
+    public GameResponse patchGame(@PathVariable @Min(1) Long id, @Valid @RequestBody GamePatchRequest game) {
         return service.patchGame(id, game);
     }
 
     // GameDNA: DELETE single game
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void deleteGame(@PathVariable Long id) {
+    public void deleteGame(@PathVariable @Min(1) Long id) {
         service.deleteGame(id);
     }
 

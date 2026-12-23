@@ -2,7 +2,6 @@ package neqrofukk.gamedna.service;
 
 import lombok.RequiredArgsConstructor;
 import neqrofukk.gamedna.client.RawgGamesService;
-import neqrofukk.gamedna.client.dto.api.RawgGamesResponse;
 import neqrofukk.gamedna.client.dto.app.RawgGamesResponseSummary;
 import neqrofukk.gamedna.dto.game.GameCreateRequest;
 import neqrofukk.gamedna.dto.game.GamePatchRequest;
@@ -11,12 +10,16 @@ import neqrofukk.gamedna.dto.game.GameUpdateRequest;
 import neqrofukk.gamedna.dto.general.PageResponse;
 import neqrofukk.gamedna.entity.Game;
 import neqrofukk.gamedna.exception.exceptions.gamedna.GameNotFoundException;
+import neqrofukk.gamedna.exception.exceptions.gamedna.InvalidRequestException;
 import neqrofukk.gamedna.mapper.GameMapper;
 import neqrofukk.gamedna.repository.GameRepository;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.util.Set;
 
 @Service
 @RequiredArgsConstructor
@@ -25,9 +28,12 @@ public class GameService {
     private final GameRepository repository;
     private final GameMapper mapper;
 
+    private static final Set<String> SORTABLE_FIELDS = Set.of("id", "title", "rating");
+
     // GameDNA: GET all games
     @Transactional(readOnly = true)
     public PageResponse<GameResponse> getAllGames(Pageable pageable) {
+        validateSort(pageable.getSort());
         Page<Game> page = repository.findAll(pageable);
         return PageResponse.from(page.map(mapper::toDto));
     }
@@ -73,5 +79,13 @@ public class GameService {
     // RawgAPI: GET all games
     public RawgGamesResponseSummary getAllRawgGames() {
         return rawgGamesAPIService.getGames();
+    }
+
+    private void validateSort(Sort sort) {
+        for (Sort.Order order : sort) {
+            if (!SORTABLE_FIELDS.contains(order.getProperty())) {
+                throw new InvalidRequestException("Unknown sort property: " + order.getProperty());
+            }
+        }
     }
 }
