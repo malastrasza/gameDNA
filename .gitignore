@@ -1,4 +1,3 @@
-HELP.md
 target/
 .mvn/wrapper/maven-wrapper.jar
 !**/src/main/**/target/
@@ -41,3 +40,6 @@ PLAN.md
 
 ### API config ###
 /config/application-local.properties
+
+### Docker ###
+.env
