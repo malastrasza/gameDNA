@@ -17,7 +17,7 @@ public enum ErrorCode {
     /* 503 Unavailable */ RAWG_UNAVAILABLE(HttpStatus.SERVICE_UNAVAILABLE, "Rawg API service unavailable"),
     /* 504 Timeout */ RAWG_GATEWAY_TIMEOUT(HttpStatus.GATEWAY_TIMEOUT, "Rawg API gateway timeout"),
 
-    // Other
+    // Other/General
     /* 400 Invalid Request */ INVALID_REQUEST(HttpStatus.BAD_REQUEST, "Invalid request"),
     /* 404 Not Found */ RESOURCE_NOT_FOUND(HttpStatus.NOT_FOUND, "Resource not found"),
     /* 405 Method Not Allowed */ METHOD_NOT_ALLOWED(HttpStatus.METHOD_NOT_ALLOWED, "Method not allowed"),

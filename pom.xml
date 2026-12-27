@@ -99,6 +99,12 @@
             <artifactId>spring-boot-starter-restclient</artifactId>
         </dependency>
 
+        <!--    OpenAPI (Swagger)    -->
+        <dependency>
+            <groupId>org.springdoc</groupId>
+            <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
+            <version>3.3.1</version>
+        </dependency>
     </dependencies>
 
     <build>

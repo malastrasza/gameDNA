@@ -4,6 +4,7 @@ import jakarta.validation.Valid;
 import jakarta.validation.constraints.Min;
 import lombok.RequiredArgsConstructor;
 import neqrofukk.gamedna.client.dto.app.RawgGamesResponseSummary;
+import neqrofukk.gamedna.controller.openapi.GameControllerInterface;
 import neqrofukk.gamedna.dto.game.GameCreateRequest;
 import neqrofukk.gamedna.dto.game.GamePatchRequest;
 import neqrofukk.gamedna.dto.game.GameResponse;
@@ -22,10 +23,11 @@ import java.net.URI;
 @RestController
 @RequestMapping("/games")
 @RequiredArgsConstructor
-public class GameController {
+public class GameController implements GameControllerInterface {
     private final GameService service;
 
     // GameDNA: GET all games
+    @Override
     @GetMapping
     @ResponseStatus(HttpStatus.OK)
     public PageResponse<GameResponse> getAllGames(@PageableDefault(sort = { "title", "id" }, size = 20) Pageable pageable) {
@@ -33,6 +35,7 @@ public class GameController {
     }
 
     // GameDNA: GET single game
+    @Override
     @GetMapping(value = "/{id}")
     @ResponseStatus(HttpStatus.OK)
     public GameResponse getGameById(@PathVariable @Min(1) Long id) {
@@ -40,15 +43,17 @@ public class GameController {
     }
 
     // GameDNA: POST (create) single game
+    @Override
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public ResponseEntity<GameResponse> createGame(@RequestBody GameCreateRequest game) {
+    public ResponseEntity<GameResponse> createGame(@Valid @RequestBody GameCreateRequest game) {
         GameResponse response = service.createGame(game);
         URI location = ServletUriComponentsBuilder.fromCurrentRequest().path("/{id}").buildAndExpand(response.id()).toUri();
         return ResponseEntity.created(location).body(response);
     }
 
     // GameDNA: PUT (update) single game
+    @Override
     @PutMapping("/{id}")
     @ResponseStatus(HttpStatus.OK)
     public GameResponse updateGame(@PathVariable @Min(1) Long id, @Valid @RequestBody GameUpdateRequest game) {
@@ -56,6 +61,7 @@ public class GameController {
     }
 
     // GameDNA: PATCH (partially update) single game
+    @Override
     @PatchMapping("/{id}")
     @ResponseStatus(HttpStatus.OK)
     public GameResponse patchGame(@PathVariable @Min(1) Long id, @Valid @RequestBody GamePatchRequest game) {
@@ -63,6 +69,7 @@ public class GameController {
     }
 
     // GameDNA: DELETE single game
+    @Override
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void deleteGame(@PathVariable @Min(1) Long id) {
@@ -70,6 +77,7 @@ public class GameController {
     }
 
     // RawgAPI: GET all games
+    @Override
     @GetMapping(value = "/rawg")
     @ResponseStatus(HttpStatus.OK)
     public RawgGamesResponseSummary getAllRawgGames() {
