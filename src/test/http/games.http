@@ -19,13 +19,13 @@ Content-Type: application/json
 }
 
 ### GET /games/all/rawg
-GET http://localhost:8080/games/all/rawg
+GET http://localhost:8080/games/rawg
 Accept: application/json
 
 ### GET /games/all // exception test
-GET http://localhost:8080/games/all
+GET http://localhost:8080/games?sort=iddd
 Accept: application/json
 
 ### GET /games/{id} // exception test
-GET http://localhost:8080/games/12
+GET http://localhost:8080/games/xyz
 Accept: application/json
