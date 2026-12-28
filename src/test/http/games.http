@@ -1,4 +1,66 @@
+### POSITIVE (Run POST first, it sets gameId)
+
 ### POST /games
+POST http://localhost:8080/games
+Content-Type: application/json
+
+{
+  "title": "Witcher 3: The Wild Hunt",
+  "rating": 9.99,
+  "description": "Witcher 3: The Wild Hunt description"
+}
+
+> {% client.global.set("gameId", response.body.id); %}
+
+### GET /games
+GET http://localhost:8080/games
+
+### GET /games?page=0&size=2&sort=rating,desc // Pagination and sorting
+GET http://localhost:8080/games?page=0&size=2&sort=rating,desc
+
+### GET /games/{id}
+GET http://localhost:8080/games/{{gameId}}
+
+### PUT /games/{id}
+PUT http://localhost:8080/games/{{gameId}}
+Content-Type: application/json
+
+{
+  "title": "Witcher 3: The Wild Hunt",
+  "rating": 9.99,
+  "description": "Witcher 3: The Wild Hunt description"
+}
+
+### PATCH /games/{id}
+PATCH http://localhost:8080/games/{{gameId}}
+Content-Type: application/json
+
+{
+  "rating": 8.50
+}
+
+### DELETE /games/{id}
+DELETE http://localhost:8080/games/{{gameId}}
+
+### GET /games/rawg
+GET http://localhost:8080/games/rawg
+
+
+### EXCEPTIONS
+
+### GET /games?sort=test // Wrong sort
+GET http://localhost:8080/games?sort=test
+
+### GET /games/{id} // Invalid id
+GET http://localhost:8080/games/xyz
+
+### GET /games/{id} // Id lower than 1
+GET http://localhost:8080/games/0
+
+### GET /games/{id} // Game not found
+GET http://localhost:8080/games/999999
+
+### POST /games // Invalid body
 POST http://localhost:8080/games
 Content-Type: application/json
 
@@ -8,8 +70,18 @@ Content-Type: application/json
   "description": "test"
 }
 
-### PUT /games/{id}
+### PUT /games/{id} // Invalid id
 PUT http://localhost:8080/games/0
+Content-Type: application/json
+
+{
+  "title": "Test",
+  "rating": 1.00,
+  "description": "test"
+}
+
+### PUT /games/{id} // Invalid body
+PUT http://localhost:8080/games/1
 Content-Type: application/json
 
 {
@@ -18,14 +90,48 @@ Content-Type: application/json
   "description": "test"
 }
 
-### GET /games/all/rawg
-GET http://localhost:8080/games/rawg
-Accept: application/json
+### PUT /games // Game not found
+PUT http://localhost:8080/games/999999
+Content-Type: application/json
 
-### GET /games/all // exception test
-GET http://localhost:8080/games?sort=iddd
-Accept: application/json
+{
+  "title": "Test",
+  "rating": 1.00,
+  "description": "test"
+}
 
-### GET /games/{id} // exception test
-GET http://localhost:8080/games/xyz
-Accept: application/json
+### PATCH /games/{id} // Invalid id
+PATCH http://localhost:8080/games/0
+Content-Type: application/json
+
+{
+  "title": "Test",
+  "rating": 1.00,
+  "description": "test"
+}
+
+### PATCH /games/{id} // Invalid body
+PATCH http://localhost:8080/games/1
+Content-Type: application/json
+
+{
+  "title": "",
+  "rating": 11.00,
+  "description": "test"
+}
+
+### PATCH /games/{id} // Game not found
+PATCH http://localhost:8080/games/999999
+Content-Type: application/json
+
+{
+  "title": "Test",
+  "rating": 1.00,
+  "description": "test"
+}
+
+### DELETE /games/{id} // Invalid id
+DELETE http://localhost:8080/games/xyz
+
+### DELETE /games/{id} // Game not found
+DELETE http://localhost:8080/games/999999
